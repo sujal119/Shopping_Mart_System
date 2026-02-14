@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Mart Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Shopping Mart System</h1>
+            <p>Manage Products, Sales & Inventory</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="tab" onclick="switchTab('products')">Manage Products</button>
+            <button class="tab" onclick="switchTab('sales')">Customer Purchase</button>
+            <button class="tab" onclick="switchTab('records')">Sales Records</button>
+        </div>
+
+        <div class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Dashboard Overview</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>Total Products</h3>
+                        <p id="totalProducts">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Available Products</h3>
+                        <p id="availableProducts">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Sales</h3>
+                        <p id="totalSales">0</p>
+                    </div>
+                    <div class="stat-card">
+                     <h3>Total Revenue</h3>
+                     <p id="totalRevenue">Rs. 0</p>
+                     <button class="eye-toggle" id="revenueToggle" onclick="toggleRevenue()">
+                        <i id="eyeIcon" class="fas fa-eye"></i>
+                     </button>
+                    </div>
+                </div>
+
+                <h3>Current Inventory</h3>
+                <div id="dashboardInventory"></div>
+            </div>
+
+            <!-- Manage Products Tab -->
+            <div id="products" class="tab-content">
+                <h2>Manage Products</h2>
+                <div id="productMessage" class="message"></div>
+                
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Price (Rs.)</label>
+                    <input type="number" id="productPrice" step="0.01" placeholder="Enter price in Nepali Rupees">
+                </div>
+                
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="productQuantity" placeholder="Enter quantity">
+                </div>
+                
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="productCategory" placeholder="Enter category">
+                </div>
+                
+                <button class="btn btn-primary" onclick="addProduct()">Add Product</button>
+
+                <h3 style="margin-top: 40px;">Product List</h3>
+                <div id="productsList"></div>
+            </div>
+
+            <!-- Make Sale Tab -->
+            <div id="sales" class="tab-content">
+                <h2>🛍️ Customer Purchase</h2>
+                <div id="saleMessage" class="message"></div>
+                
+                <div class="sale-form">
+                    <!-- Customer Information Section -->
+                    <div class="customer-section">
+                        <h3>👤 Customer Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Customer Name</label>
+                                <input type="text" id="customerName" placeholder="Enter customer name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="customerPhone" placeholder="Enter phone number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Selection Section -->
+                    <h3 style="margin-bottom: 20px; color: #667eea;">🛒 Select Products to Purchase</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Choose Product</label>
+                            <select id="saleProduct" onchange="updateSaleInfo()">
+                                <option value="">-- Browse Products --</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Quantity Needed</label>
+                            <input type="number" id="saleQuantity" min="1" placeholder="How many do you want?" onchange="updateSaleInfo()">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Available in Stock</label>
+                            <input type="text" id="availableStock" readonly style="background: #e9ecef;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Total Amount (Rs.)</label>
+                            <input type="text" id="totalPrice" readonly style="background: #e9ecef; font-size: 1.2em; font-weight: bold; color: #28a745;">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="processSale()">Complete Purchase</button>
+                </div>
+
+                <h3 style="margin-top: 40px;"> Available Products for Purchase</h3>
+                <div id="availableProductsList"></div>
+            </div>
+
+            <!-- Sales Records Tab -->
+            <div id="records" class="tab-content">
+                <h2>Sales Records</h2>
+                <div id="salesRecordsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
